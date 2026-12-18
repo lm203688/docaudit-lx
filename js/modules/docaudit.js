@@ -98,6 +98,7 @@ export function makeDocaudit(config, ctx) {
 
   /* ---------- UI ---------- */
   async function render(el) {
+    const api = el.__api;
     const docs = await listDocs();
     const monthLeft = aiLimit.remaining();
     el.innerHTML =
