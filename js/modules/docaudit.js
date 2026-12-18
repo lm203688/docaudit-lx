@@ -135,12 +135,12 @@ export function makeDocaudit(config, ctx) {
         '<button class="ghost" data-deld="' + esc(d.id) + '">Delete</button></div>').join('');
       box.querySelectorAll('[data-open]').forEach((b) => {
         b.addEventListener('click', async () => {
-          const d = await docById(b.dataset.open);
+          const d = await docById(Number(b.dataset.open));
           if (d) { draft = d.content || ''; q('[data-x="name"]').value = d.name; q('[data-x="body"]').value = draft; }
         });
       });
       box.querySelectorAll('[data-deld]').forEach((b) => {
-        b.addEventListener('click', async () => { await api.deleteDoc(b.dataset.deld); await render(el); });
+        b.addEventListener('click', async () => { await api.deleteDoc(Number(b.dataset.deld)); await render(el); });
       });
     }
 
